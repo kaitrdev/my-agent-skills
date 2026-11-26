@@ -1,6 +1,6 @@
 ---
 name: remote-browser-testing
-description: Test a web UI in remote Edge, Firefox, Chrome, or WebKit browser sessions using playwright-cli when browser compatibility or remote browser acceptance checks are required.
+description: "Test a web UI in remote Edge, Firefox, Chrome, or WebKit browser sessions using playwright-cli when browser compatibility or remote browser acceptance checks are required."
 ---
 
 # Remote Browser Testing
@@ -20,10 +20,8 @@ For explicit cross-browser validation without a narrower browser list, run the s
 
 1. Identify the browsers required by the acceptance criteria.
 2. Give each task and browser a unique session name. Never share sessions between unrelated tasks.
-3. Attach with `bash scripts/browser-attach.sh <browser> <session>` from this skill directory. The script connects to the configured remote Playwright endpoint.
+3. Attach with `bash references/browser-attach.sh <browser> <session>` from this skill directory. The script connects to the configured remote Playwright endpoint.
 4. Run commands with `playwright-cli -s=<session> ...`. Prefer `find` or targeted `snapshot` calls over verbose page output.
 5. Record failed assertions, relevant console or network errors, and screenshots that show a failure.
 6. Repeat the same scenario and assertions in every selected browser; report the result for each browser separately.
 7. Detach every attached session with `playwright-cli -s=<session> detach`, including after failures.
-
-Do not change Kubernetes ConfigMaps to switch browsers. Do not claim a browser passed unless its scenario actually executed and its assertions passed.
